@@ -6,9 +6,8 @@ body {
     color: #263449;
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
+.main-container {
+    max-width: 1100px;
     background-color: #ffffff;
     padding: 30px;
     border-radius: 12px;
@@ -28,7 +27,7 @@ h1 {
     background-color: #315b8a;
     color: white;
     padding: 10px 15px;
-    margin-top: 25px;
+    margin-top: 20px;
     border-radius: 6px;
 }
 
@@ -44,6 +43,7 @@ h2 {
     border-left: 4px solid #4a90e2;
     border-radius: 0 0 6px 6px;
     line-height: 1.7;
+    height: calc(100% - 55px);
 }
 
 p {
@@ -61,38 +61,85 @@ li {
     margin-bottom: 5px;
 }
 
+.row {
+    row-gap: 15px;
+}
+
 .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 15px;
     background-color: #f4f7fb;
     padding: 20px;
     border-radius: 8px;
 }
 
+.gallery-item {
+    flex: 1 1 180px;
+    max-width: 220px;
+}
+
 .gallery img {
-    width: 180px;
-    height: 150px;
+    width: 100%;
+    height: 160px;
     object-fit: cover;
     border-radius: 8px;
     border: 2px solid #d5e2f0;
     transition: transform 0.3s ease;
 }
 
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+@media (min-width: 601px) and (max-width: 991px) {
+    body {
+        padding: 20px;
+    }
+    .main-container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 27px;
+    }
+    .gallery-item {
+        flex: 1 1 200px;
+    }
+    .gallery img {
+        height: 180px;
+    }
+}
+
 @media (max-width: 600px) {
     body {
         padding: 10px;
     }
-
-    .container {
+    .main-container {
         padding: 15px;
     }
-
     h1 {
         font-size: 24px;
     }
-
+    h2 {
+        font-size: 18px;
+    }
+    .description {
+        padding: 12px;
+    }
+    p, li {
+        font-size: 14px;
+    }
+    .gallery {
+        padding: 12px;
+    }
+    .gallery-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
     .gallery img {
         width: 100%;
         height: 200px;
